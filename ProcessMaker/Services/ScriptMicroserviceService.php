@@ -86,6 +86,7 @@ class ScriptMicroserviceService
             'language' => strtolower($scriptExecutor->language),
             'version' => config('script-runner-microservice.version'),
             'config' => $scriptExecutor->config,
+            'tenant_name' => config('app.instance'),
         ];
         Log::debug('Payload: ', $payload);
 
