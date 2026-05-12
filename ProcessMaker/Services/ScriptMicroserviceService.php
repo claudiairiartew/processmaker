@@ -58,7 +58,7 @@ class ScriptMicroserviceService
             if ($e->response && $e->response->status() === 404) {
                 Log::debug('Tenant not found, creating.', ['instanceUuid' => $instanceUuid]);
                 $client->post('/tenants', [
-                    'name' => $instanceUuid,
+                    'name' => config('app.instance'),
                     'id' => $instanceUuid,
                 ]);
             } else {
@@ -86,7 +86,6 @@ class ScriptMicroserviceService
             'language' => strtolower($scriptExecutor->language),
             'version' => config('script-runner-microservice.version'),
             'config' => $scriptExecutor->config,
-            'tenant_name' => config('app.instance'),
         ];
         Log::debug('Payload: ', $payload);
 
