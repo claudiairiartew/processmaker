@@ -373,7 +373,8 @@ class ScriptExecutorController extends Controller
     {
         $languages = [];
         foreach (Script::scriptFormats() as $key => $config) {
-            if (in_array($key, Script::deprecatedLanguages)) {
+            // ToDo remove $key === 'php-nayra' validation when php-nayra include in deprecatedLanguages
+            if (in_array($key, Script::deprecatedLanguages) || $key === 'php-nayra') {
                 continue;
             }
             if (!array_key_exists('system', $config) || (array_key_exists('system', $config) && !$config['system'])) {
