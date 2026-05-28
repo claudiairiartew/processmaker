@@ -6,6 +6,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use ProcessMaker\Enums\ScriptExecutorType;
 use ProcessMaker\Events\ScriptExecutorCreated;
 use ProcessMaker\Events\ScriptExecutorDeleted;
 use ProcessMaker\Events\ScriptExecutorUpdated;
@@ -188,13 +189,13 @@ class ScriptExecutorController extends Controller
             $request->only($scriptExecutor->getFillable())
         );
 
-        if (!config('script-runner-microservice.enabled')) {
+        if (config('script-runner-microservice.enabled') && $scriptExecutor->type == ScriptExecutorType::Custom) {
+            $service->updateCustomExecutor($scriptExecutor);
+        } else {
             if (!empty($scriptExecutor->getChanges())) {
                 ScriptExecutorUpdated::dispatch($scriptExecutor->id, $original, $scriptExecutor->getChanges());
             }
             BuildScriptExecutor::dispatch($scriptExecutor->id, $request->user()->id);
-        } else {
-            $service->updateCustomExecutor($scriptExecutor);
         }
 
         return ['status' => 'started', 'uuid' => $scriptExecutor->uuid];
