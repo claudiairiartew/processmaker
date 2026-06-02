@@ -113,7 +113,6 @@ class ScriptExecutorController extends Controller
      */
     public function store(Request $request, ScriptMicroserviceService $service)
     {
-        $request->request->add(['type' => 'custom']);
         $this->checkAuth($request);
         $request->validate(ScriptExecutor::rules());
 

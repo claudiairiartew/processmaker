@@ -31,6 +31,9 @@
         <template slot="title" slot-scope="props">
           <span v-uni-id="props.rowData.id.toString()">{{ props.rowData.title }}</span>
         </template>
+        <template slot="type" slot-scope="props">
+          {{ (props.rowData.type === "custom") ? "Custom" : "Base" }}
+        </template>
 
         <template slot="actions" slot-scope="props">
           <div class="actions">
@@ -46,6 +49,7 @@
               </b-btn>
               <b-btn
                 variant="link"
+                :disabled="props.rowData.type !== 'custom'"
                 @click="deleteExecutor(props.rowData)"
                 v-b-tooltip.hover
                 :title="$t('Delete')"
@@ -106,6 +110,7 @@
                   required
                   v-model="formData.title"
                   name="title"
+                  :disabled="formData.type !== 'custom'"
                 ></b-input>
               </b-form-group>
               <b-form-group
@@ -119,6 +124,7 @@
                 v-model="formData.language"
                 :options="languagesSelect"
                 name="language"
+                :disabled="formData.type !== 'custom'"
               >
               </b-form-select>
               </b-form-group>
@@ -131,6 +137,7 @@
               v-model="formData.description"
               class="flex-grow-1"
               name="description"
+              :disabled="formData.type !== 'custom'"
             ></b-textarea>
           </b-col>
         </b-row>
@@ -170,7 +177,7 @@
       <b-form-textarea
         v-model="formData.config"
         class="mb-3 dockerfile"
-        :disabled="isRunning"
+        :disabled="isRunning || formData.type !== 'custom'"
       >
       </b-form-textarea>
 
@@ -208,7 +215,7 @@
         </b-button>
 
         <b-button
-          v-if="showCancel"
+          v-if="showCancel && formData.type === 'custom'"
           :disabled="pidFile === null"
           variant="secondary"
           @click="cancel"
@@ -217,7 +224,7 @@
         </b-button>
 
         <b-button
-          v-if="showSave"
+          v-if="showSave && formData.type === 'custom'"
           :disabled="isRunning"
           variant="primary"
           @click="save()"
@@ -256,6 +263,7 @@ export default {
         description: "",
         config: "",
         language: null,
+        type: "custom",
       },
       errors: {},
       status: "idle",
@@ -291,6 +299,11 @@ export default {
           title: () => this.$t("Title"),
           name: "__slot:title",
           sortField: "title",
+        },
+        {
+          title: () => this.$t("Type"),
+          name: "__slot:type",
+          sortField: "type",
         },
         {
           title: () => this.$t("Modified"),
