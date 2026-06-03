@@ -17,6 +17,8 @@ class ScriptMicroserviceServiceTest extends TestCase
 
     private string $instanceUuid;
 
+    private string $instanceName;
+
     private string $accessToken;
 
     protected function setUp(): void
@@ -40,6 +42,9 @@ class ScriptMicroserviceServiceTest extends TestCase
 
         // Calculate the actual instance UUID that will be used
         $this->instanceUuid = $this->service->getInstanceUuid();
+
+        // Get the actual instance name that will be used
+        $this->instanceName = config('app.instance');
 
         // Clear cache before each test
         Cache::flush();
@@ -233,7 +238,7 @@ class ScriptMicroserviceServiceTest extends TestCase
             // Tenant creation
             $this->baseUrl . '/tenants' => Http::response([
                 'id' => $this->instanceUuid,
-                'name' => $this->instanceUuid,
+                'name' => $this->instanceName,
             ], 201),
             // Access token request
             'https://keycloak.test/token' => Http::response([
@@ -256,7 +261,7 @@ class ScriptMicroserviceServiceTest extends TestCase
                 && $request->method() === 'POST'
                 && isset($request->data()['id'])
                 && $request->data()['id'] === $this->instanceUuid
-                && $request->data()['name'] === $this->instanceUuid;
+                && $request->data()['name'] === $this->instanceName;
         });
 
         // Verify executor was created after tenant creation
