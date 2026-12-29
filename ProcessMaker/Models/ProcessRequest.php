@@ -155,6 +155,7 @@ class ProcessRequest extends ProcessMakerModel implements ExecutionInstanceInter
         'do_not_sanitize' => 'array',
         'signal_events' => 'array',
         'locked_at' => 'datetime:c',
+        'execution_revision' => 'integer',
     ];
 
     /**
@@ -586,7 +587,8 @@ class ProcessRequest extends ProcessMakerModel implements ExecutionInstanceInter
         $errors[] = $error;
         $this->errors = $errors;
         $this->status = 'ERROR';
-        Log::error($exception);
+        Log::error($exception->getMessage());
+        Log::debug($exception->getTraceAsString());
         if (!$this->isNonPersistent()) {
             $this->save();
             // Update Case status
@@ -848,8 +850,13 @@ class ProcessRequest extends ProcessMakerModel implements ExecutionInstanceInter
     public function mergeLatestStoredData()
     {
         $store = $this->getDataStore();
-        $latest = self::select('data')->find($this->getId());
-        $this->data = $store->updateArray($latest->data);
+        // Load only the data column (Eloquent cast applies) without hydrating the full row.
+        $latest = static::query()->whereKey($this->getKey())->first(['data']);
+        $latestData = $latest?->data ?? [];
+        if (!is_array($latestData)) {
+            $latestData = [];
+        }
+        $this->data = $store->updateArray($latestData);
 
         return $this->data;
     }

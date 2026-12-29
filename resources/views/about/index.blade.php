@@ -1,4 +1,4 @@
-@extends('layouts.layout')
+@extends('layouts.layoutnextvite')
 
 @section('title')
   {{__('About ProcessMaker')}}
@@ -18,7 +18,7 @@
     <div class="row">
       <div class="col-8">
         <div class="card card-body">
-        <img class="about-logo" src="/img/processmaker-login.svg" alt="ProcessMaker">
+        <img class="about-logo" src="/img/processmaker-about.svg" alt="ProcessMaker">
         <hr>
         <div><strong>{{ __('ProcessMaker Platform') }}</strong> {{ $versionTitle }}</div>
         <hr>
@@ -63,6 +63,7 @@
     </div>
   </div>
 </div>
+@vite('resources/js/loader/loaderMinimal.js')
 <script>
 async function refreshMs() {
   const update = await (await fetch('?partial=ms')).text();

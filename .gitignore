@@ -13,6 +13,19 @@
 npm-debug.log
 yarn-error.log
 .env
+.env.*
+!.env.example
+.pm-auth-*
+.pm-oauth-*
+.agents/.pm-skills-install.lock
+.agents/.pm-skills-stage-*/
+.pm-skills-lock-*
+pm-skills-archive*.json
+pm-skills-bootstrap*.php
+.claude/settings.local.json
+.claude/worktrees/
+.codegraph/
+.opencode-home/
 /public/hot
 /public/storage
 /public/*.js
@@ -20,6 +33,8 @@ yarn-error.log
 /public/img
 /public/fonts
 /public/mix-manifest.json
+/public/build
+/public/hot
 /public/stats.json
 tests/js/coverage
 tests/coverage-report
@@ -34,6 +49,7 @@ storage/ssl
 storage/api/*
 storage/data-sources/logs/*
 storage/decision-tables/*
+storage/saved_search_advanced_configuration/*
 npm.sh
 laravel-echo-server.lock
 public/.htaccess
@@ -52,3 +68,6 @@ test-db-snapshot.db
 snapshot_*.db
 storage/transitions
 .envrc
+**/caddy
+frankenphp
+frankenphp-worker.php
